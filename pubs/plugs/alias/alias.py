@@ -1,7 +1,10 @@
 import shlex
 import subprocess
 import argparse
-from pipes import quote as shell_quote
+try:
+    from shlex import quote as shell_quote
+except ImportError:
+    from pipes import quote as shell_quote
 
 from ...plugins import PapersPlugin
 from ...pubs_cmd import execute
